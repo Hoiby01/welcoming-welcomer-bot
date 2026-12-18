@@ -27,6 +27,12 @@ const app = new App ({
         await say (`This is a test channel for Welcoming Welcomer, a welcoming Slack bot. Welcome :wavey::wavey::wavey::wavey:`)
     })
 
+    app.command('/welcome-all', async ({ command, ack, respond}) => {
+        await ack();
+
+        await respond(`<!channel> Welcome to this channel :wavey:!!!`);
+    })
+
     await app.start(process.env.PORT || 3000);
 
     app.logger.info('Slack bot is running');
